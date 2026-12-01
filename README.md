@@ -233,7 +233,7 @@ which file.
 ### Charging stations over SSH
 
 The charging stations may speak OCPP over the same SSH server, where
-`"ocppServer": { "ssh": { "enabled": true } }` in `configuration.json` or the
+`"webSocketServer": { "ssh": { "enabled": true } }` in `configuration.json` or the
 switch on the **Charging stations** page says so - what lets a station in is in
 the [LocalController's README](libs/LocalController/README.md). The banner
 then has two more lines under `stations`, with where they connect; the host
