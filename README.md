@@ -50,7 +50,7 @@ dotnet build LocalControllerCLI.slnx
 dotnet run --project LocalControllerCLI
 ```
 
-The build needs the .NET 10 SDK and Node.js 22.15 or newer: the web interface
+The build needs the .NET 11 SDK and Node.js 22.15 or newer: the web interface
 is built by npm and embedded into the assembly, so the controller is one thing
 to deploy.
 
@@ -91,6 +91,16 @@ certbot's PEM files, serves HTTPS instead, `--redirect-port` beside it, and
 `--trusted-proxy` believes the reverse proxy in front that does it - as the
 configuration file's `web` section does, see
 [LocalController's README](https://github.com/OpenChargingCloud/LocalController#who-may-open-it).
+
+
+### Running it as a service
+
+On a Linux machine with systemd, the local controller runs as a service: built
+and published once, started at boot, restarted after a crash, with its console
+in the journal and its command line served over SSH. `--systemd-unit` writes
+the unit. [deploy/README.md](deploy/README.md) walks through the install step
+by step: publishing, the SSH key for `root`, the unit, the first start, and how
+to reach the controller.
 
 
 ### The log
