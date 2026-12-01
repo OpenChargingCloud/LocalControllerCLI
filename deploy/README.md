@@ -7,11 +7,6 @@ its log in the journal, and its command line served over SSH. What
 says is what `--systemd-unit` writes; the controller writes it for you, with
 the switches you choose.
 
-> **Not yet with the current build.** At its start the controller still makes
-> a directory `default/` below the program, which systemd keeps read-only
-> here, so the service fails with "Read-only file system". WWCP_Node 4634ba2
-> fixes that. This line goes once a pin of LocalControllerCLI includes it.
-
 
 ### What the machine needs
 
