@@ -98,9 +98,14 @@ configuration file's `web` section does, see
 On a Linux machine with systemd, the local controller runs as a service: built
 and published once, started at boot, restarted after a crash, with its console
 in the journal and its command line served over SSH. `--systemd-unit` writes
-the unit. [deploy/README.md](deploy/README.md) walks through the install step
-by step: publishing, the SSH key for `root`, the unit, the first start, and how
-to reach the controller.
+the unit, `--systemd-socket` a socket unit that holds its ports.
+[docs/systemd.md](docs/systemd.md) walks through the install step by step:
+- publishing
+- the SSH key for `root`
+- the units
+- the first start, and how to reach the controller
+- reloading, updating and removing it
+- what the journal says when something is wrong
 
 
 ### The log

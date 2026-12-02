@@ -1,0 +1,26 @@
+# The ports of LocalControllerCLI - the local controller - held by systemd, and handed over
+# when it starts the local controller (socket activation).
+#
+#   LocalControllerCLI --systemd-socket ... > /etc/systemd/system/localcontrollercli.socket
+#   LocalControllerCLI --systemd-unit   ... > /etc/systemd/system/localcontrollercli.service
+#   systemctl daemon-reload
+#   systemctl enable --now localcontrollercli.socket localcontrollercli.service
+#
+# The ports are open before the local controller is, and stay open while it restarts:
+# a client that connects meanwhile waits rather than being refused, and the first
+# one starts the local controller where it is not running. A port below 1024 wants no
+# capability of the service this way.
+#
+# Each socket is taken by the listener of the local controller on the same port. A port
+# of the configuration file - that of a message server, say - goes here as well,
+# one ListenStream= each; a socket no listener takes is said in the journal.
+
+[Unit]
+Description=OpenChargingCloud LocalControllerCLI: the ports of the local controller
+
+[Socket]
+ListenStream=127.0.0.1:2350
+ListenStream=127.0.0.1:22350
+
+[Install]
+WantedBy=sockets.target
