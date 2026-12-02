@@ -35,6 +35,8 @@ Tried on Debian 13 with systemd 257, in a container and in WSL:
 - The ICU library: .NET does not start without it, even self-contained, and a
   minimal installation may lack it. On Debian 13 `sudo apt install libicu76`,
   elsewhere the `libicu` package your release has.
+- `/bin/kill`, from procps: `systemctl reload` runs it. A minimal installation
+  may lack it: `sudo apt install procps`.
 - The .NET 11 runtime, unless you publish self-contained (step 1).
 - An SSH key of your own, to sign in to the controller's command line with.
 
@@ -99,7 +101,8 @@ What you might add to that command line:
 | | |
 |---|---|
 | `--any` | the web interface and SSH on every address, not only on 127.0.0.1 - to reach the controller from another machine; see step 5 |
-| `--https` | the web interface over TLS |
+| `--https-cert <file> --https-key <file>` | the web interface over TLS, with a certificate and its key as PEM files, e.g. certbot's. The controller runs as a user systemd makes for it, not as root: both files must be readable for it |
+| `--https` | the web interface over TLS with the certificate store's identity - which has none at the first start, so every connection is refused until the store has one |
 | `--trusted-proxy <address>` | a reverse proxy in front, whose forwarded addresses are believed |
 | `--port <number>` | the web interface elsewhere than 2350; SSH follows, 20000 above it |
 
@@ -259,7 +262,9 @@ reads again what can change while the controller runs, without a restart:
 
 The log file is also opened anew, for logrotate. The ports and the rest of the
 configuration file are not reloaded; a change there needs
-`sudo systemctl restart localcontrollercli`.
+`sudo systemctl restart localcontrollercli`. So do new files behind
+`--https-cert` and `--https-key`, e.g. after certbot renewed them: those are
+read at the start alone.
 
 
 ## Updating
@@ -308,9 +313,11 @@ sure: the controller's keys and accounts are in there.
 | What you see | Why, and what to do |
 |---|---|
 | `Couldn't find a valid ICU package installed on the system` when the unit is written or the service starts | The ICU library is missing: `sudo apt install libicu76`, or your release's `libicu`. |
+| `systemctl reload` fails, and the journal says `status=203/EXEC` for `/bin/kill` | procps is missing: `sudo apt install procps`. |
 | `Unit localcontrollercli.service is masked` | The unit file is empty: the program could not start when step 3 wrote it, and said why. Fix that and write the unit again. |
 | `status=1/FAILURE` straight after the start, and no restart | A command line or configuration it refuses, or a port somebody else holds. The line before says which, e.g. "'webSocketServer.enabled' must be true or false". Exit codes 1 and 2 are not restarted, as starting again would change nothing. Fix it, then `sudo systemctl reset-failed localcontrollercli` and start it. |
 | A restart five seconds after the process ended | It crashed, or was killed; systemd started it again. |
 | `systemd handed over the socket ..., and no listener ... is on port ...: nobody is accepted on it` | A `ListenStream=` of the socket unit that no listener takes: the station port is switched off, or on another port than the line says. A station that connects there waits and is not refused. Take the line out, or correct its port. |
 | `Stopping 'localcontrollercli.service', but its triggering units are still active` | The socket unit is still active and starts the service at the next connection. Stop `localcontrollercli.socket` as well to keep it stopped. |
+| `A connection to the web interface ... failed before it was answered: ... The home directory of the current user could not be determined` | The unit was written by an older version, without `Environment=HOME=`: .NET wants a home in every TLS handshake, and the user systemd makes up has none. Write the unit again (step 3). |
 | `Read-only file system` naming a path below `/opt/localcontrollercli` | Something tried to write next to the program. That is a bug - please report it. |
