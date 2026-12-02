@@ -61,7 +61,7 @@ the bit:
 ```
 sudo mkdir -p /opt/localcontrollercli
 sudo cp -r publish/. /opt/localcontrollercli/
-sudo chmod +x /opt/localcontrollercli/LocalControllerCLI
+sudo chmod +x /opt/localcontrollercli/cloud.charging.open.LocalController
 ```
 
 `/opt/localcontrollercli` is only read. Under systemd the configuration, the
@@ -91,7 +91,7 @@ other switch on that command line goes into the unit's `ExecStart=`, and the
 service starts with it every time:
 
 ```
-/opt/localcontrollercli/LocalControllerCLI --systemd-unit --authorize-ssh-key root=/etc/localcontrollercli/you.pub | sudo tee /etc/systemd/system/localcontrollercli.service
+/opt/localcontrollercli/cloud.charging.open.LocalController --systemd-unit --authorize-ssh-key root=/etc/localcontrollercli/you.pub | sudo tee /etc/systemd/system/localcontrollercli.service
 ```
 
 What you might add to that command line:
@@ -127,7 +127,7 @@ it. A port below 1024 needs no capability this way.
 `--systemd-socket` writes it. Give it the same switches as in step 3:
 
 ```
-/opt/localcontrollercli/LocalControllerCLI --systemd-socket --authorize-ssh-key root=/etc/localcontrollercli/you.pub | sudo tee /etc/systemd/system/localcontrollercli.socket
+/opt/localcontrollercli/cloud.charging.open.LocalController --systemd-socket --authorize-ssh-key root=/etc/localcontrollercli/you.pub | sudo tee /etc/systemd/system/localcontrollercli.socket
 ```
 
 It has a `ListenStream=` for the web interface and one for SSH: on 127.0.0.1,
@@ -271,7 +271,7 @@ sudo systemctl stop localcontrollercli
 sudo rm -rf /opt/localcontrollercli
 sudo mkdir -p /opt/localcontrollercli
 sudo cp -r publish/. /opt/localcontrollercli/
-sudo chmod +x /opt/localcontrollercli/LocalControllerCLI
+sudo chmod +x /opt/localcontrollercli/cloud.charging.open.LocalController
 sudo systemctl start localcontrollercli
 ```
 

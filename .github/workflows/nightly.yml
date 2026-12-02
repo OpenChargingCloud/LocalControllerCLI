@@ -155,7 +155,7 @@ jobs:
         run: |
           set -u
           tmp="$(mktemp -d)"
-          dotnet LocalControllerCLI/bin/Release/net11.0/LocalControllerCLI.dll \
+          dotnet LocalControllerCLI/bin/Release/net11.0/cloud.charging.open.LocalController.dll \
               --port      18127               --ssh-port  22127 \
               --accounts  "$tmp/accounts" \
               --config    "$tmp/configuration.json" \

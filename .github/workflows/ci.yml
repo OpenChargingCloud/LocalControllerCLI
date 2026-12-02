@@ -187,7 +187,7 @@ jobs:
         run: |
           set -u
           tmp="$(mktemp -d)"
-          dotnet LocalControllerCLI/bin/Release/net11.0/LocalControllerCLI.dll \
+          dotnet LocalControllerCLI/bin/Release/net11.0/cloud.charging.open.LocalController.dll \
               --port      18127               --ssh-port  22127 \
               --accounts  "$tmp/accounts" \
               --config    "$tmp/configuration.json" \
@@ -273,7 +273,7 @@ jobs:
       # control: the entry assembly loads, its arguments parse, it exits 0.
       - name: The local controller runs (Windows)
         if: runner.os == 'Windows'
-        run: dotnet LocalControllerCLI/bin/Release/net11.0/LocalControllerCLI.dll --help
+        run: dotnet LocalControllerCLI/bin/Release/net11.0/cloud.charging.open.LocalController.dll --help
 
       # The console log answers "did it pass" and almost nothing else. TRX keeps,
       # per test: outcome, duration, error message, stack trace, and the reason
