@@ -258,13 +258,15 @@ sudo systemctl reload localcontrollercli
 
 reads again what can change while the controller runs, without a restart:
 - the certificates and the accepted chains
+- the files behind `--https-cert` and `--https-key`, e.g. after certbot renewed
+  them: shown from the next connection on. Without a reload that takes up to
+  ten seconds. Where the new files cannot be read, the certificate before is
+  shown still, and the journal says why
 - the connections
 
 The log file is also opened anew, for logrotate. The ports and the rest of the
 configuration file are not reloaded; a change there needs
-`sudo systemctl restart localcontrollercli`. So do new files behind
-`--https-cert` and `--https-key`, e.g. after certbot renewed them: those are
-read at the start alone.
+`sudo systemctl restart localcontrollercli`.
 
 
 ## Updating
