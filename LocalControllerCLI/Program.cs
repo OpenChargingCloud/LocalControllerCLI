@@ -92,10 +92,12 @@ namespace cloud.charging.open.LocalController.CLI
         #region (private static) KeyPins(Controller)
 
         /// <summary>
-        /// The key pin a charging station pins to reach the station port, and
-        /// the next one where a rollover is announced, as more lines of the
-        /// station server's: whoever commissions a station reads it here
-        /// (EVQI Transport, key pins, 5.7). Nothing on an unencrypted port.
+        /// The key pin a charging station pins to reach the station port - the
+        /// one of the key presented now - and those of the other keys that have
+        /// not ended, a key with a start ahead among them, as more lines of the
+        /// station server's: whoever commissions a station reads them here
+        /// (Key Pins Specification 0.2, 7.2 and 9). Nothing on an unencrypted
+        /// port.
         /// </summary>
         /// <remarks>
         /// The 64 hexadecimal digits without colons: with "key pin " in front
@@ -103,10 +105,16 @@ namespace cloud.charging.open.LocalController.CLI
         /// one of 120.
         /// </remarks>
         private static String KeyPins(LC Controller)
+        {
 
-            => (Controller.OCPPServerKeyPin     is KeyPin current ? $"\nkey pin {current}"     : "") +
-               (Controller.OCPPServerTLS &&
-                Controller.OCPPServerNextKeyPin is KeyPin next    ? $"\nnext key pin {next}"   : "");
+            var current = Controller.OCPPServerKeyPin;
+
+            return (current is not null ? $"\nkey pin {current}" : "") +
+                   String.Concat(Controller.OCPPServerKeyPins.
+                                            Where (keyPin => keyPin != current).
+                                            Select(keyPin => $"\nalso pinned {keyPin}"));
+
+        }
 
         #endregion
 
