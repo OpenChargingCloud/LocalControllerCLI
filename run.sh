@@ -1,8 +1,8 @@
 #!/bin/bash
 #
-# Start the charging station with whatever was passed here, e.g.
+# Start the local controller with whatever was passed here, e.g.
 #
-#   ./run.sh --any --port 2347
+#   ./run.sh --any --port 2350
 #
 # --help lists the switches.
 #

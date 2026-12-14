@@ -38,11 +38,11 @@ It is off unless somebody switches it on. Either the switch on the **Charging
 stations** page of the web interface, or in `configuration.json`:
 
 ```json
-"ocppServer": { "ssh": { "enabled": true } }
+"webSocketServer": { "ssh": { "enabled": true } }
 ```
 
 It takes effect at once, without a restart, and only while the charging
-station server itself (`ocppServer.enabled`) and the SSH server run. The
+station server itself (`webSocketServer.enabled`) and the SSH server run. The
 banner then shows where the stations connect - here with one station already
 given a key - and the host key they pin is the one under `SSH`:
 
@@ -110,9 +110,12 @@ Beside the connection, write the controller's host key: its fingerprint
 (`SHA256:...`) or its public-key line. The controller's banner prints the
 fingerprint under `SSH`.
 
-Left empty, the station believes the first server that answers and writes the
-key it showed down; from then on that key is the only one taken. Pin it by
-hand wherever the first connection crosses a network you do not trust.
+Left empty, the station does not connect unless trust on first use is
+explicitly enabled for that connection (or, for a `.local` host, an
+administrator confirms the key shown). With explicit trust on first use, the
+first host key shown is learned on probation until a signed pin set confirms
+it. Pin the host key by hand wherever the first connection crosses a network
+you do not trust.
 
 ### 5. Test, then let it connect
 
@@ -236,7 +239,7 @@ Changes are in effect at once, and every open session is asked again.
 
 ## The settings
 
-All under `ocppServer.ssh` in `configuration.json` of the local controller:
+All under `webSocketServer.ssh` in `configuration.json` of the local controller:
 
 | Field | Default | |
 |---|---|---|
@@ -246,7 +249,7 @@ All under `ocppServer.ssh` in `configuration.json` of the local controller:
 | `pingEverySeconds` | `30` | how often a connection is pinged, which is how a station that went away is noticed; 5 to 3600. Next start. |
 
 ```json
-"ocppServer": {
+"webSocketServer": {
   "ssh": {
     "enabled": true,
     "subprotocols": [ "ocpp2.1" ],

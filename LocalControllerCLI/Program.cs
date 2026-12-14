@@ -53,7 +53,7 @@ namespace cloud.charging.open.LocalController.CLI
         /// <summary>
         /// What -h shows: every node's switches, in a local controller's words.
         /// </summary>
-        private static readonly NodeUsage Usage = new (
+        internal static readonly NodeUsage Usage = new (
 
             Program:            "LocalControllerCLI",
             Kind:               LC.LocalControllerKind,
@@ -78,12 +78,12 @@ namespace cloud.charging.open.LocalController.CLI
         /// is set in the configuration file rather than with --port; null for
         /// the web interface's, which is every node's.
         /// </summary>
-        private static String? WhatToDoAbout(PortUnavailableException Problem)
+        internal static String? WhatToDoAbout(PortUnavailableException Problem)
 
             => Problem.Whose == LC.StationServerPort
 
                    ? "Another copy of this controller already running is the usual answer. Stop it, or give the " +
-                     "charging station server another port: \"port\" in the \"ocppServer\" section of the configuration file."
+                     "charging station server another port: \"port\" in the \"webSocketServer\" section of the configuration file."
 
                    : null;
 
@@ -104,7 +104,7 @@ namespace cloud.charging.open.LocalController.CLI
         /// they make a line of 89 columns, and the colon notation would make
         /// one of 120.
         /// </remarks>
-        private static String KeyPins(LC Controller)
+        internal static String KeyPins(LC Controller)
         {
 
             var current = Controller.OCPPServerKeyPin;
@@ -131,7 +131,7 @@ namespace cloud.charging.open.LocalController.CLI
         /// line 93 columns wide - and the banner breaks no line of a kind's.
         /// So is the sentence for an SSH server that is off, which was 116.
         /// </remarks>
-        private static String OverSSH(LC Controller)
+        internal static String OverSSH(LC Controller)
         {
 
             if (!Controller.OCPPOverSSHServed)

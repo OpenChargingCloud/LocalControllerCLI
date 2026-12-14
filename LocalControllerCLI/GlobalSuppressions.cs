@@ -21,5 +21,6 @@
 // a specific target and scoped to a namespace, type, member, etc.
 
 using System.Diagnostics.CodeAnalysis;
-[assembly: SuppressMessage("Style", "IDE0130:Namespace does not match folder structure", Justification = "<Pending>", Scope = "namespaceanddescendants", Target = "~N:org.GraphDefined.WWCP")]
-[assembly: SuppressMessage("Style", "IDE0063:Use simple 'using' statement", Justification = "<Pending>", Scope = "module")]
+
+[assembly: SuppressMessage("Style", "IDE0130:Namespace does not match folder structure", Justification = "Uses reverse-DNS OpenChargingCloud namespace convention", Scope = "namespaceanddescendants", Target = "~N:cloud.charging.open.LocalController")]
+[assembly: SuppressMessage("Style", "IDE0063:Use simple 'using' statement", Justification = "Explicit using blocks are preferred in this codebase", Scope = "module")]

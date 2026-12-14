@@ -284,10 +284,10 @@ __pycache__/
 # somebody puts something else in there.
 /logs/
 
-# Its SSH host key, the private half of who this vehicle is to every SSH
+# Its SSH host key, the private half of who this local controller is to every SSH
 # client: made at the first start with the SSH server on, and kept beside the
-# configuration file. Whoever has it can pose as this vehicle to anybody who
-# trusted it once - more to lose than the certificate store, and anchored the
+# configuration file. Whoever has it can pose as this local controller to anybody
+# who trusted it once - more to lose than the certificate store, and anchored the
 # same way. The public keys allowed to sign in live below /accounts/ already.
 /ssh/
 
@@ -304,16 +304,36 @@ configuration.json
 known-servers.json
 
 # What a running local controller writes beside itself: the logins its charging
-# stations sign in with, and what it signs in to the CSMS with. Both are
-# credentials of this installation and none of the source's business - and the
-# second one cannot even be hashed, because saying it is what it is for.
+# stations sign in with (now websocket-logins.json, formerly ocpp-stations.json),
+# the credentials for its CSMS (formerly csms-credentials.json) and its OpenADR
+# VTN (openadr-credentials.json), and the CSMS key pins left over from before
+# connections moved into their own store. All of these are secrets or state of
+# this installation and none of the source's business - the VTN client secret
+# cannot even be hashed, because presenting it is what it is for.
 #
 # Ignored rather than merely uncommitted, because the build stamp calls a tree
 # dirty when git reports anything at all, untracked files included. A file the
 # controller writes at every start would otherwise mark every build dirty, and
 # a marker nobody believes is worse than no marker.
+websocket-logins.json
 ocpp-stations.json
 csms-credentials.json
+csms-keypins.json
+csms-keypins.json.takenOver
+openadr-credentials.json
+
+# The outbound connections (CSMS uplinks), their credentials, client certificates
+# and SSH private keys (now /connections/, formerly /ocpp-connections/), and the
+# held-back OCPP message buffer (/ocpp-buffer/). Anchored like /accounts/ so they
+# cannot quietly swallow a source directory of the same name.
+/connections/
+/ocpp-connections/
+/ocpp-buffer/
+
+# First-start credentials written where there is no interactive console (such as
+# under systemd, though a local non-interactive run beside the solution could
+# also leave it here).
+first-start.txt
 
 # The certificate authorities the charging station port accepts stations
 # from: a directory written beside the configuration file the first time

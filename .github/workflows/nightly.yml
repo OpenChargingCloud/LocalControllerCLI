@@ -26,6 +26,9 @@ on:
     - cron: '7 4 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: nightly-${{ github.ref }}
   cancel-in-progress: false
@@ -100,9 +103,10 @@ jobs:
           echo "MCBOR_TEST_VECTORS=$dir" >> "$GITHUB_ENV"
 
       # Every test project in the solution, which is what makes this different
-      # from the gate: LocalControllerTests plus WWCP_Node, the node it is built
-      # on, and Styx, Hermod, Norn, Urdr, WWCP_Core, WWCP_POI, WWCP_OCPP and
-      # ChargyCore, all against each other at the versions pinned here.
+      # from the gate: LocalControllerCLITests and LocalControllerTests plus
+      # WWCP_Node, WWCP_OCPP_Node, Styx, Hermod, Norn, Urdr, WWCP_Core,
+      # WWCP_POI, WWCP_OCPP (v1.6 and v2.1), WWCP_OpenADR and ChargyCore, all
+      # against each other at the versions pinned here.
       #
       # Three categories left out, and they are somebody else's decision rather
       # than ours: Hermod marks its live DNS probes "LiveDNS", Norn marks its
@@ -152,85 +156,7 @@ jobs:
         if: ${{ matrix.leg == 'debian-13-container' && !cancelled() }}
         timeout-minutes: 5
         shell: bash
-        run: |
-          set -u
-          tmp="$(mktemp -d)"
-          dotnet LocalControllerCLI/bin/Release/net11.0/cloud.charging.open.LocalController.dll \
-              --port      18127               --ssh-port  22127 \
-              --accounts  "$tmp/accounts" \
-              --config    "$tmp/configuration.json" \
-              --log-file  "$tmp/logs" \
-              < /dev/null > "$tmp/console.log" 2>&1 &
-          pid=$!
-
-          # See ci.yml for why these curl calls look exactly like this.
-          root=000
-          for _ in $(seq 1 60); do
-              root="$(curl -sS -o "$tmp/index.html" -w '%{http_code}' http://127.0.0.1:18127/ 2>/dev/null || true)"
-              root="${root:-000}"
-              if [ "$root" != 000 ]; then
-                  break
-              fi
-              kill -0 "$pid" 2>/dev/null || break
-              sleep 1
-          done
-
-          api="$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:18127/api/v1/status 2>/dev/null || true)"
-          api="${api:-000}"
-
-          clock="$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:18127/api/v1/clock 2>/dev/null || true)"
-          clock="${clock:-000}"
-
-          ssh_banner="$(timeout 5 bash -c 'exec 3<>/dev/tcp/127.0.0.1/22127 && head -n 1 <&3' 2>/dev/null | tr -d '\r' || true)"
-
-          running=0
-          kill -0 "$pid" 2>/dev/null && running=1
-
-          kill "$pid" 2>/dev/null || true
-          wait "$pid" 2>/dev/null || true
-
-          echo "GET /                            -> $root"
-          echo "GET /api/v1/status               -> $api"
-          echo "GET /api/v1/clock               -> $clock"
-          echo "SSH 22127                        -> ${ssh_banner:-nothing}"
-
-          # What the banner says this was built from - in every run, not only a
-          # red one, because a stamp that reads "unknown" or "-dirty" is worth
-          # seeing while everything else is green.
-          awk '/^  built from/ { f = 1 } f && !/^  built from/ && !/^                 / { f = 0 } f' "$tmp/console.log" || true
-
-          fault=0
-          if [ "$root" != 200 ]; then
-              echo "The web interface did not answer."
-              fault=1
-          elif ! grep -q "<title>Local Controller</title>" "$tmp/index.html"; then
-              echo "Something answered, but it is not the embedded web interface."
-              fault=1
-          fi
-          if [ "$api" != 401 ]; then
-              echo "The JSON API answered $api where 401 was expected: it is supposed to be shut to anyone not signed in."
-              fault=1
-          fi
-          if [ "$clock" != 401 ]; then
-              echo "The clock answered $clock where 401 was expected: a 404 means the route has gone missing, a 200 that it is open to anyone."
-              fault=1
-          fi
-          case "$ssh_banner" in
-              SSH-2.0-*) ;;
-              *) echo "The SSH server did not answer on 22127."; fault=1 ;;
-          esac
-
-          if [ "$fault" != 0 ]; then
-              echo
-              if [ "$running" = 1 ]; then
-                  echo "It was still running when it was asked."
-              else
-                  echo "It was no longer running when it was asked."
-              fi
-              echo "What it said, without the first-start password:"
-              grep -v -i password "$tmp/console.log" || echo "(nothing at all)"
-              exit 1
-          fi
+        run: bash scripts/smoke-test.sh
 
       # The NuGet packages of the whole solution, transitives included. One leg,
       # because this is a property of the dependency graph and not of the

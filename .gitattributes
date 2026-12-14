@@ -1,0 +1,6 @@
+# Shell scripts and systemd unit samples must stay LF even when checked out on
+# Windows with core.autocrlf=true, otherwise bash in Linux containers and
+# systemd on Debian trip over trailing carriage returns.
+*.sh text eol=lf
+docs/localcontrollercli.service text eol=lf
+docs/localcontrollercli.socket text eol=lf

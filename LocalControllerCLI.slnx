@@ -6,9 +6,13 @@
   <Folder Name="/Dependencies/ISO15118/" />
   <Folder Name="/Dependencies/OCPP/">
     <Project Path="libs/WWCP_OCPP/WWCP_OCPP_Common/WWCP_OCPP_Common.csproj" />
+    <Project Path="libs/WWCP_OCPP/WWCP_OCPP_Node/WWCP_OCPP_Node.csproj" />
+    <Project Path="libs/WWCP_OCPP/WWCP_OCPP_Node_TestKit/WWCP_OCPP_Node_TestKit.csproj" />
+    <Project Path="libs/WWCP_OCPP/WWCP_OCPP_Node_Tests/WWCP_OCPP_Node_Tests.csproj" />
   </Folder>
   <Folder Name="/Dependencies/OCPP/OCPPv1.6/">
     <Project Path="libs/WWCP_OCPP/WWCP_OCPPv1.6/WWCP_OCPPv1.6.csproj" />
+    <Project Path="libs/WWCP_OCPP/WWCP_OCPPv1.6_Tests/WWCP_OCPPv1.6_Tests.csproj" />
   </Folder>
   <Folder Name="/Dependencies/OCPP/OCPPv2.1/">
     <Project Path="libs/WWCP_OCPP/WWCP_OCPPv2.1/WWCP_OCPPv2.1.csproj" />
@@ -40,6 +44,8 @@
   </Folder>
   <Folder Name="/Dependencies/OpenADR/">
     <Project Path="libs/WWCP_OpenADR/WWCP_OpenADR/WWCP_OpenADR.csproj" />
+    <Project Path="libs/WWCP_OpenADR/WWCP_OpenADR_Node/WWCP_OpenADR_Node.csproj" />
+    <Project Path="libs/WWCP_OpenADR/WWCP_OpenADR_Tests/WWCP_OpenADR_Tests.csproj" />
   </Folder>
   <Folder Name="/Dependencies/Vanaheimr/">
     <Project Path="libs/Hermod/Hermod/Hermod.csproj" />
@@ -56,4 +62,5 @@
     <Project Path="libs/Urdr/UrdrTests/UrdrTests.csproj" />
   </Folder>
   <Project Path="LocalControllerCLI/LocalControllerCLI.csproj" />
+  <Project Path="LocalControllerCLITests/LocalControllerCLITests.csproj" />
 </Solution>
