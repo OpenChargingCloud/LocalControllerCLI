@@ -78,19 +78,19 @@ jobs:
         run: dotnet build LocalControllerCLI.slnx --configuration Release
 
       # The conformance annex of the Metrological CBOR specification, which
-      # Styx's SpecificationVectorTests run where MCBOR_TEST_VECTORS points at
-      # it - and report themselves ignored where nothing does, which on a
-      # runner was every night. It lives with the specification, in the public
-      # Whitepapers repository, and is fetched at the commit named here: this
-      # job tests the combination as pinned, and vectors a newer specification
-      # brings may ask for a Styx this repository does not pin yet. The night
-      # of the tips below takes them from master. curl -f, so that a vector
-      # that cannot be had fails here rather than turning the suite into a
-      # quiet "ignored".
+      # MetrologicalCBOR.NET's SpecificationVectorTests run where
+      # MCBOR_TEST_VECTORS points at it - and report themselves ignored where
+      # nothing does, which on a runner was every night. It lives with the
+      # specification, in the public Whitepapers repository, and is fetched at
+      # the commit named here: this job tests the combination as pinned, and
+      # vectors a newer specification brings may ask for a MetrologicalCBOR.NET
+      # this repository does not pin yet. The night of the tips below takes
+      # them from master. curl -f, so that a vector that cannot be had fails
+      # here rather than turning the suite into a quiet "ignored".
       - name: Fetch the Metrological CBOR test vectors, as pinned
         shell: bash
         env:
-          MCBOR_ANNEX: ea743a3f128565b7aa74043455306036d9ab3c39
+          MCBOR_ANNEX: 4980aa45f240759db30ba605be1446e4925dc276
         run: |
           set -eu
           mkdir -p mcbor-test-vectors
@@ -104,9 +104,10 @@ jobs:
 
       # Every test project in the solution, which is what makes this different
       # from the gate: LocalControllerCLITests and LocalControllerTests plus
-      # WWCP_Node, WWCP_OCPP_Node, Styx, Hermod, Norn, Urdr, WWCP_Core,
-      # WWCP_POI, WWCP_OCPP (v1.6 and v2.1), WWCP_OpenADR and ChargyCore, all
-      # against each other at the versions pinned here.
+      # WWCP_Node, WWCP_OCPP_Node, Styx, MetrologicalCBOR.NET, COSE.NET,
+      # Hermod, Norn, Urdr, WWCP_Core, WWCP_POI, WWCP_OCPP (v1.6 and v2.1),
+      # WWCP_OpenADR and ChargyCore, all against each other at the versions
+      # pinned here.
       #
       # Three categories left out, and they are somebody else's decision rather
       # than ours: Hermod marks its live DNS probes "LiveDNS", Norn marks its
@@ -249,13 +250,21 @@ jobs:
       #
       # --remote is what makes this a different question from a plain update: it
       # ignores the sha recorded here and takes the tip of the submodule's
-      # remote HEAD, which for all of these is master. Not --recursive: none of
-      # them has submodules of its own.
+      # remote HEAD, which for all of these is master. Not --recursive: the
+      # MetrologicalCBOR.NET that COSE.NET carries as a submodule of its own is
+      # not the one the build takes - Directory.Build.props points it at
+      # libs/MetrologicalCBOR.NET, which moves here like every other.
+      #
+      # The foreach then lays out, inside each moved submodule, the submodules
+      # its tip records, at the shas that tip pins: the checkout above only
+      # knew those of the pinned commits. Not a plain update --init --recursive,
+      # which would put every submodule moved here back to its pin.
       - name: Move every submodule to its tip
         shell: bash
         run: |
           git submodule status | awk '{ print $2, $1 }' > "$RUNNER_TEMP/pinned.txt"
           git submodule update --remote
+          git submodule foreach --quiet 'git submodule update --init --recursive'
           {
             echo '## The submodules at their tips'
             echo
@@ -276,7 +285,8 @@ jobs:
         run: dotnet build LocalControllerCLI.slnx --configuration Release
 
       # The Metrological CBOR test vectors as the specification has them now,
-      # from master: what Styx at its tip is held to, as Styx's own CI holds it.
+      # from master: what MetrologicalCBOR.NET at its tip is held to, as its own
+      # CI holds it.
       - name: Fetch the Metrological CBOR test vectors from master (informational)
         if: steps.build.outcome == 'success'
         continue-on-error: true
