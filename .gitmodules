@@ -40,3 +40,6 @@
 [submodule "libs/MetrologicalCBOR.NET"]
 	path = libs/MetrologicalCBOR.NET
 	url = https://github.com/Vanaheimr/MetrologicalCBOR.NET.git
+[submodule "libs/DCC.NET"]
+	path = libs/DCC.NET
+	url = https://github.com/Vanaheimr/DCC.NET.git

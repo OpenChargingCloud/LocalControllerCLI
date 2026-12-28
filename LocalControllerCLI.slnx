@@ -50,6 +50,9 @@
   <Folder Name="/Dependencies/Vanaheimr/">
     <Project Path="libs/COSE.NET/COSE/COSE.csproj" />
     <Project Path="libs/COSE.NET/COSETests/COSETests.csproj" />
+    <Project Path="libs/DCC.NET/DCC/DCC.csproj" />
+    <Project Path="libs/DCC.NET/DCC.Portable/DCC.Portable.csproj" />
+    <Project Path="libs/DCC.NET/DCCTests/DCCTests.csproj" />
     <Project Path="libs/MetrologicalCBOR.NET/MetrologicalCBOR/MetrologicalCBOR.csproj" />
     <Project Path="libs/MetrologicalCBOR.NET/MetrologicalCBORTests/MetrologicalCBORTests.csproj" />
     <Project Path="libs/Hermod/Hermod/Hermod.csproj" />

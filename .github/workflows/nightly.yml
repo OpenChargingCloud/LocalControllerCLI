@@ -105,7 +105,7 @@ jobs:
       # Every test project in the solution, which is what makes this different
       # from the gate: LocalControllerCLITests and LocalControllerTests plus
       # WWCP_Node, WWCP_OCPP_Node, Styx, MetrologicalCBOR.NET, COSE.NET,
-      # Hermod, Norn, Urdr, WWCP_Core, WWCP_POI, WWCP_OCPP (v1.6 and v2.1),
+      # DCC.NET, Hermod, Norn, Urdr, WWCP_Core, WWCP_POI, WWCP_OCPP (v1.6 and v2.1),
       # WWCP_OpenADR and ChargyCore, all against each other at the versions
       # pinned here.
       #
